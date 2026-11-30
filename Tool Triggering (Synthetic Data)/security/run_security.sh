@@ -21,7 +21,7 @@ echo "[security] eslint-plugin-security $(pkgver eslint-plugin-security)"
 # fails eslintrc schema validation -- and eslint crashes while FORMATTING that
 # error, hiding the cause. Same plugin, same export name, opposite answer.
 node_modules/.bin/eslint src/analysis/sast-fixture.ts src/analysis/taint-fixture.ts \
-  --no-inline-config --format json > reports/security.json || true
+  --no-inline-config --no-ignore --format json > reports/security.json || true
 node -e "
   const files = require('./reports/security.json');
   const sec = files.flatMap(f=>f.messages.filter(m=>m.ruleId&&m.ruleId.startsWith('security/')));
