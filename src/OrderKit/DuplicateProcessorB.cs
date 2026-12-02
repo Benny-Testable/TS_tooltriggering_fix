@@ -58,6 +58,11 @@ namespace OrderKit
             return _rejected.Count;
         }
 
+        public IList<string> RejectedIds()
+        {
+            return new List<string>(_rejected);
+        }
+
         public long AcceptedTotalCents()
         {
             long total = 0;
