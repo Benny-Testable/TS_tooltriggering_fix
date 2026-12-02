@@ -256,7 +256,7 @@
     "compiledAgainstTargetPack": true,
     "testsExecuted": true,
     "reason": "Builds with `dotnet build OrderKit.sln -c Release` (0 errors) once NuGet is reachable. Packages are restored by Paket (`.paket/Paket.Restore.targets`, tool pinned in `.config/dotnet-tools.json`, versions in paket.lock). GenerateAssemblyInfo=false keeps each project's own Properties/AssemblyInfo.cs from duplicating the SDK's attributes (CS0579).",
-    "declaredTestCount": 243,
+    "declaredTestCount": 277,
     "coverageMeasured": "coverlet.collector via `dotnet test --collect:\"XPlat Code Coverage\"`"
   },
   "staleBranchIdBefore": "CS-291",

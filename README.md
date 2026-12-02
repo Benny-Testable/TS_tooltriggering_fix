@@ -104,7 +104,7 @@ test host crashes on the planted 9.0.1.
 dotnet test OrderKit.sln
 ```
 
-243 NUnit tests, all passing. Coverage:
+277 NUnit tests, all passing. Coverage:
 
 ```text
 dotnet test OrderKit.sln --collect:"XPlat Code Coverage"
