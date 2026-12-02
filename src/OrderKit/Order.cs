@@ -30,7 +30,7 @@ public sealed class Order : IPriceable
     public void AddLine(OrderLine line) =>
         _lines.Add(line ?? throw new ArgumentNullException(nameof(line)));
 
-    public bool IsEmpty() => _lines.Count == 0;
+    public bool IsEmpty() => LineCount() == 0;
 
     public int LineCount() => _lines.Count;
 
