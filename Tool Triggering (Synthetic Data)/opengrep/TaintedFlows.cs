@@ -14,7 +14,7 @@ using System.Text;
 namespace OrderKit.ToolData.Opengrep
 {
 
-    /// <summary>One method per rule in this folder's rules.yml, written to the exact
+    /// <summary>One method per rule in this folder's rules.json, written to the exact
     /// shape each pattern matches:
     ///
     ///   orderkit-tainted-query    string.Format("SELECT ...", ...)

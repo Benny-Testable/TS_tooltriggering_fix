@@ -72,7 +72,7 @@ public sealed class Order : IPriceable
     /// and the spread splices an existing sequence in.</summary>
     public IReadOnlyList<string> Tags(params string[] extra)
     {
-        string[] tags = [CustomerTier, Status.Label(), .. extra];
+        string[] tags = [CustomerTier, Status.Label(), .. extra ?? []];
         return tags;
     }
 
@@ -93,6 +93,14 @@ public sealed class Order : IPriceable
         var summary = (lines, cents);
         return $"{Id}: {summary.lines} lines, {summary.cents}c, {Status.Label()}";
     }
+
+    /// <summary>Units ordered in one category; 0 when the order has none.</summary>
+    public int UnitsInCategory(string category) =>
+        _lines.Where(l => l.Category == category).Sum(l => l.Quantity);
+
+    /// <summary>Extended cents of the lines in one category; 0 when none.</summary>
+    public long CategorySubtotalCents(string category) =>
+        _lines.Where(l => l.Category == category).Sum(l => l.ExtendedCents());
 
     public long BaseCents() => SubtotalCents();
 

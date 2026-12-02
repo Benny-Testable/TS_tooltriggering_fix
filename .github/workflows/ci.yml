@@ -1,0 +1,37 @@
+# CI for CS_VNET10_SDKMSBUILD_PAKET_MONO: restore with Paket, build, test with coverage.
+#
+# The tool roster is not run here. Its C# harness lives in its own repository (see README,
+# "Tool entry points"), so no second project is added to this repository's scan.
+name: CS_VNET10_SDKMSBUILD_PAKET_MONO
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # churn and history tools need real history
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore tools (Paket)
+        run: dotnet tool restore
+
+      - name: Restore
+        run: dotnet restore OrderKit.sln
+
+      - name: Build
+        run: dotnet build OrderKit.sln -c Release --no-restore
+
+      - name: Test with coverage
+        run: dotnet test OrderKit.sln -c Release --no-build --collect:"XPlat Code Coverage" --results-directory reports/tests
+
+      - name: Vulnerable packages (the planted pins are expected)
+        run: dotnet list OrderKit.sln package --vulnerable --include-transitive

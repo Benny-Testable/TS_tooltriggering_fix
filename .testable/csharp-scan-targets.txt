@@ -1,0 +1,5 @@
+# Narrow SAST/lint scan roots for taxonomy evidence (the full solution is unchanged
+# on disk).
+src/OrderKit/Analysis
+src/OrderKit
+# Both are folders of the single OrderKit project (src/OrderKit/OrderKit.csproj).

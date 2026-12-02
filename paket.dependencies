@@ -2,9 +2,22 @@ source https://api.nuget.org/v3/index.json
 framework: net10.0
 storage: packages
 
+// Planted pins: see PLANTED-CVES.md. These are the production project's packages.
 nuget Newtonsoft.Json 9.0.1
 nuget System.Net.Http 4.3.0
 nuget Microsoft.AspNet.Mvc 5.2.3
 nuget System.Text.RegularExpressions 4.3.0
 nuget BouncyCastle 1.8.1
 nuget NUnit 3.13.3
+
+// Test runner and coverage: not planted, not part of PLANTED-CVES.md. Newtonsoft.Json is
+// pinned higher here only because Microsoft.NET.Test.Sdk's test host crashes on 9.0.1.
+group Tests
+  source https://api.nuget.org/v3/index.json
+  framework: net10.0
+  storage: packages
+
+  nuget Microsoft.NET.Test.Sdk 17.14.1
+  nuget NUnit3TestAdapter 5.0.0
+  nuget coverlet.collector 6.0.4
+  nuget Newtonsoft.Json 13.0.3

@@ -1,6 +1,11 @@
-Newtonsoft.Json
 System.Net.Http
 Microsoft.AspNet.Mvc
 System.Text.RegularExpressions
 BouncyCastle
 NUnit
+
+group Tests
+Microsoft.NET.Test.Sdk
+NUnit3TestAdapter
+coverlet.collector
+Newtonsoft.Json

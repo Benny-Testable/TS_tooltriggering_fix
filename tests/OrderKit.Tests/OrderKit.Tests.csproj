@@ -1,20 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
     <AssemblyName>OrderKit.Tests</AssemblyName>
     <RootNamespace>OrderKit.Tests</RootNamespace>
     <!-- LangVersion is deliberately NOT set. It defaults from the TargetFramework,
          which is what makes the family axis one number instead of two. -->
   </PropertyGroup>
-
   <ItemGroup>
     <!-- test package resolved by paket -->
     <!-- versions resolved by paket.lock; see paket.references -->
   </ItemGroup>
-
   <ItemGroup>
-    <ProjectReference Include="..\..\OrderKit\OrderKit.csproj" />
+    <ProjectReference Include="..\..\src\OrderKit\OrderKit.csproj" />
   </ItemGroup>
-
+  <Import Project="..\..\.paket\Paket.Restore.targets" />
 </Project>

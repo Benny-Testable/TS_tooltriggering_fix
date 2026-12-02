@@ -7,3 +7,4 @@ reports/
 paket-files/
 .cake/
 tools/Cake*/
+TestResults/

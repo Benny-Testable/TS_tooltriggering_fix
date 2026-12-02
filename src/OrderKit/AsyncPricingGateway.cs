@@ -8,7 +8,7 @@ namespace OrderKit
     /// The family's parse-time language lock. async/await is C# 5; one language
     /// version below, csc reports:
     ///   error CS8025: Feature 'async function' is not available in C# 4.
-    /// Verified by execution, not asserted -- see tools/full_check.py.
+    /// Verified by execution, not asserted -- see the C# ToolRunner's FullCheck.
     /// </summary>
     public sealed class AsyncPricingGateway
     {
@@ -28,6 +28,7 @@ namespace OrderKit
 
         public async Task<long> PriceBatchAsync(IEnumerable<Order> orders, string region)
         {
+            if (orders == null) throw new ArgumentNullException(nameof(orders));
             long total = 0;
             foreach (Order order in orders)
             {

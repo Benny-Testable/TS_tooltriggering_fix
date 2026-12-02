@@ -75,7 +75,10 @@ public sealed class Diagnostics
         }
     }
 
-    public int CounterValue(int index) => _counters[index];
+    public int CounterValue(int index) =>
+        (uint)index < (uint)_counters.Length
+            ? _counters[index]
+            : throw new ArgumentOutOfRangeException(nameof(index));
 
     public string Dump()
     {
