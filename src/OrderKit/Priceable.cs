@@ -95,6 +95,7 @@ public static class PriceableExtensions
     }
 }
 
+/// <summary>Helpers that describe and key anything priceable. The key helpers refuse a null item.</summary>
 public static class PriceableHelper
 {
     private const string Scheme = "orderkit";
