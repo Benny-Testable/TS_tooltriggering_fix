@@ -80,7 +80,8 @@ namespace OrderKit
             long total = 0;
             foreach (Order order in _accepted)
             {
-                total += order.SubtotalCents();
+                long subtotal = order.SubtotalCents();
+                total = total > long.MaxValue - subtotal ? long.MaxValue : total + subtotal;
             }
             return total;
         }
