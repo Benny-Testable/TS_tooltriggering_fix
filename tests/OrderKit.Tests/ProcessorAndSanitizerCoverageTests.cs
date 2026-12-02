@@ -76,7 +76,7 @@ namespace OrderKit.Tests
             {
                 p.Process(new List<Order>
                 {
-                    null,                                          // skipped
+                    null,                                          // rejected as "null"
                     new Order("E", null),                          // empty -> rejected
                     Priced("Z", 100L),                             // accepted
                     Priced("A", 500L),                             // == ceiling -> accepted
@@ -84,7 +84,7 @@ namespace OrderKit.Tests
                     Priced("DONE", 10L, OrderStatus.Fulfilled)     // terminal -> rejected
                 }, 500L);
                 Assert.AreEqual(2, p.Accepted());
-                Assert.AreEqual(3, p.Rejected());
+                Assert.AreEqual(4, p.Rejected());
                 CollectionAssert.AreEqual(new[] { "A", "Z" }, p.AcceptedIds().ToList());
             }
         }

@@ -26,7 +26,11 @@ namespace OrderKit
             if (ceilingCents < 0) throw new ArgumentOutOfRangeException("ceilingCents");
             foreach (Order order in orders)
             {
-                if (order == null) continue;
+                if (order == null)
+                {
+                    _rejected.Add("null");
+                    continue;
+                }
                 if (order.IsEmpty())
                 {
                     _rejected.Add("empty");
