@@ -32,6 +32,13 @@ public sealed class Diagnostics
         _entries.Add($"[{member ?? "?"}] {message}");
     }
 
+    public void Reset()
+    {
+        _entries.Clear();
+        Array.Clear(_counters);
+        _lastMessage = null;
+    }
+
     public void NoteField(object value)
     {
         _entries.Add($"{nameof(Diagnostics)}.{nameof(NoteField)}={value}");
