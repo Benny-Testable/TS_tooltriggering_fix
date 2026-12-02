@@ -21,6 +21,8 @@ namespace OrderKit
             _rejected = new List<string>();
         }
 
+        /// <summary>Sorts a batch into accepted and rejected orders. An order is rejected when
+        /// it is null, empty, repeats an id, is over <paramref name="ceilingCents"/> or is in a terminal status.</summary>
         public void Process(IEnumerable<Order> orders, long ceilingCents)
         {
             if (orders == null) throw new ArgumentNullException("orders");
