@@ -34,6 +34,8 @@ public sealed class Order : IPriceable
 
     public int LineCount() => _lines.Count;
 
+    public int TotalUnits() => _lines.Sum(l => l.Quantity);
+
     public long SubtotalCents()
     {
         Func<OrderLine, long> extend = static l => l.ExtendedCents();
