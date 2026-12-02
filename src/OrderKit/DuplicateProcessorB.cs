@@ -13,6 +13,7 @@ namespace OrderKit
     {
         private readonly IList<Order> _accepted;
         private readonly IList<string> _rejected;
+        private readonly HashSet<string> _seen = new HashSet<string>();
 
         public DuplicateProcessorB()
         {
@@ -34,6 +35,11 @@ namespace OrderKit
                 if (order.IsEmpty())
                 {
                     _rejected.Add("empty");
+                    continue;
+                }
+                if (!_seen.Add(order.Id))
+                {
+                    _rejected.Add(order.Id);
                     continue;
                 }
                 long subtotal = order.SubtotalCents();
@@ -86,6 +92,7 @@ namespace OrderKit
         {
             _accepted.Clear();
             _rejected.Clear();
+            _seen.Clear();
         }
     }
 }
