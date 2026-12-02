@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 namespace OrderKit;
 
+/// <summary>The life cycle of an order. Fulfilled, Cancelled and Rejected are terminal:
+/// nothing moves an order out of them.</summary>
 public enum OrderStatus
 {
     Draft = 0,
