@@ -28,6 +28,8 @@ namespace OrderKit
 
         public long ExtendedCents() => UnitCents * Quantity;
 
+        public bool IsFree() => ExtendedCents() == 0;
+
         public OrderLine WithQuantity(int quantity) => new OrderLine(Sku, quantity, UnitCents, Category);
 
         public void Deconstruct(out string sku, out int quantity, out long unitCents)
