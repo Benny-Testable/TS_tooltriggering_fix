@@ -117,6 +117,10 @@ namespace OrderKit
             return order.CategorySubtotalCents(rule.Category) * rule.Percent / 100L;
         }
 
+        /// <summary>True when the order reaches the rule's unit threshold for its category.</summary>
+        public bool IsBulkEligible(Order order, BulkRule rule) =>
+            order != null && rule != null && rule.IsValid && order.UnitsInCategory(rule.Category) >= rule.ThresholdUnits;
+
         /// <summary>PriceCents with the bulk discount taken off, never below zero.</summary>
         public long PriceWithBulkDiscount(
             Order order, string region, bool expedited, int loyaltyYears, BulkRule rule)
